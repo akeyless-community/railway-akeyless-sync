@@ -70,9 +70,10 @@ runs:
         RAILWAY_SERVICE_ID: ${{ inputs.railway-service-id }}
         DELETE_ORPHANED: ${{ inputs.delete-orphaned }}
         SKIP_DEPLOYS: ${{ inputs.skip-deploys }}
+        DRY_RUN: ${{ inputs.dry-run }}
       run: |
-        ARGS="sync"
-        if [ "${{ inputs.dry-run }}" = "true" ]; then
-          ARGS="$ARGS --dry-run"
+        ARGS=("sync")
+        if [ "${DRY_RUN}" = "true" ]; then
+          ARGS+=("--dry-run")
         fi
-        akeyless-railway-sync $ARGS
+        akeyless-railway-sync "${ARGS[@]}"
